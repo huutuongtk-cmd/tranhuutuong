@@ -25,7 +25,7 @@ const zaloTitle = getPlaceholderTitle(siteConfig.contact.zaloUrl);
         {siteConfig.navLinks.map((link, index) => (
           <div class="flex items-center gap-6">
             {index > 0 && (
-              <span aria-hidden="true" class="text-xs text-rule">·</span>
+              <span aria-hidden="true" class="text-xs text-muted/50">·</span>
             )}
             <a
               href={link.href}
