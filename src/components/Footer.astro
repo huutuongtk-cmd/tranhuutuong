@@ -1,0 +1,73 @@
+---
+import {
+  siteConfig,
+  getSafeHref,
+  getEmailHref,
+  getPlaceholderTitle,
+  isPlaceholder,
+} from '../siteConfig';
+
+const zaloHref = getSafeHref(siteConfig.contact.zaloUrl, '#lien-he');
+const zaloIsPlaceholder = isPlaceholder(siteConfig.contact.zaloUrl);
+const zaloTitle = getPlaceholderTitle(siteConfig.contact.zaloUrl);
+
+const emailHref = getEmailHref(siteConfig.contact.email, '#lien-he');
+const emailIsPlaceholder = isPlaceholder(siteConfig.contact.email);
+const emailTitle = getPlaceholderTitle(siteConfig.contact.email);
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-rule bg-surface py-10">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="font-serif text-base font-medium text-ink">
+        {siteConfig.meta.siteName}
+      </p>
+      <p class="mt-1 font-mono text-xs text-muted">
+        {siteConfig.meta.location} · © {currentYear}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted">
+      <a
+        href={zaloHref}
+        target={zaloIsPlaceholder ? undefined : '_blank'}
+        rel={zaloIsPlaceholder ? undefined : 'noopener noreferrer'}
+        data-placeholder={zaloIsPlaceholder ? siteConfig.contact.zaloUrl : undefined}
+        title={zaloTitle}
+        class="inline-flex min-h-[44px] items-center transition-colors hover:text-ink"
+      >
+        Zalo
+      </a>
+      <span aria-hidden="true" class="text-rule">·</span>
+      <a
+        href={emailHref}
+        data-placeholder={emailIsPlaceholder ? siteConfig.contact.email : undefined}
+        title={emailTitle}
+        class="inline-flex min-h-[44px] items-center transition-colors hover:text-ink"
+      >
+        Email
+      </a>
+      {siteConfig.contact.socials.map((social) => {
+        const href = getSafeHref(social.href, '#lien-he');
+        const placeholder = isPlaceholder(social.href);
+        return (
+          <>
+            <span aria-hidden="true" class="text-rule">·</span>
+            <a
+              href={href}
+              target={placeholder ? undefined : '_blank'}
+              rel={placeholder ? undefined : 'noopener noreferrer'}
+              data-placeholder={placeholder ? social.href : undefined}
+              title={getPlaceholderTitle(social.href)}
+              class="inline-flex min-h-[44px] items-center transition-colors hover:text-ink"
+            >
+              {social.label}
+            </a>
+          </>
+        );
+      })}
+    </div>
+  </div>
+</footer>
