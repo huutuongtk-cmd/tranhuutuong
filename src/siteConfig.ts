@@ -80,7 +80,6 @@ export const siteConfig = {
       'Tôi là Trần Hữu Tường. Sau gần 10 năm làm dữ liệu và vận hành thị trường tại khu vực Đông Nam Á, tôi xây dựng các công cụ AI và quy trình tự động hóa thực dụng — giúp bạn tiết kiệm thời gian cho việc lặp lại và giữ lại quyền chủ động cho những việc thật sự quan trọng.',
     primaryCta: 'Trao đổi bài toán của bạn',
     secondaryCta: 'Xem các hệ thống đã dựng',
-    portraitNote: 'Khung giữ chỗ Vòng 1 — sẽ thay ảnh ở Vòng 2',
     trustSignals: [
       {
         label: '2012 – 2021',

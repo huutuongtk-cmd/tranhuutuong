@@ -1,4 +1,5 @@
 ---
+import aboutWoodworking from '../assets/about-woodworking.webp';
 import { siteConfig } from '../siteConfig';
 ---
 
@@ -24,30 +25,20 @@ import { siteConfig } from '../siteConfig';
 
       <div class="lg:col-span-5 lg:pt-8">
         <figure class="w-full">
-          <div
-            class="flex aspect-[4/3] w-full flex-col justify-between rounded-[4px] border border-dashed border-rule bg-surface p-6 text-center"
-            role="img"
-            aria-label="Khung giữ chỗ ảnh đời thường và khu vườn sau nhà"
-          >
-            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>ABOUT / GARDEN</span>
-              <span>4 : 3</span>
-            </div>
-
-            <div class="my-auto px-2">
-              <div class="mx-auto mb-3 h-px w-10 bg-wood/60"></div>
-              <p class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-wood">
-                Ảnh đời thường / Góc làm việc
-              </p>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Khung giữ chỗ Vòng 1 — sẽ thay ảnh ở Vòng 2
-              </p>
-            </div>
-
-            <div class="font-mono text-[11px] text-muted">
-              object-cover
-            </div>
+          <div class="overflow-hidden rounded-[4px] border border-rule bg-surface p-1.5 transition-colors duration-200 hover:border-wood/60">
+            <img
+              src={aboutWoodworking.src}
+              width={aboutWoodworking.width}
+              height={aboutWoodworking.height}
+              alt="Trần Hữu Tường làm mộc thủ công giữa khu vườn sau nhà tại Cần Thơ"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full rounded-[2px] object-cover object-top"
+            />
           </div>
+          <figcaption class="mt-2.5 font-mono text-[11px] text-muted">
+            Làm mộc & chăm vườn — Cần Thơ
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -59,7 +50,7 @@ import { siteConfig } from '../siteConfig';
 
       <ol class="mt-6 divide-y divide-rule border-t border-b border-rule">
         {siteConfig.about.timeline.map((item) => (
-          <li class="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-6">
+          <li class="grid grid-cols-1 gap-1.5 py-4 transition-colors duration-150 hover:bg-surface/55 sm:grid-cols-12 sm:gap-6 sm:px-2">
             <span class="font-mono text-xs font-medium tracking-[0.04em] text-wood sm:col-span-3 sm:pt-1 sm:text-sm">
               {item.period}
             </span>
@@ -78,7 +69,7 @@ import { siteConfig } from '../siteConfig';
 
       <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
         {siteConfig.about.gardenSlices.map((slice) => (
-          <article class="border-t border-rule pt-5">
+          <article class="border-t border-rule pt-5 transition-colors duration-200 hover:border-accent/55">
             <h4 class="font-serif text-[1.1875rem] leading-[1.35] font-medium text-ink">
               {slice.title}
             </h4>

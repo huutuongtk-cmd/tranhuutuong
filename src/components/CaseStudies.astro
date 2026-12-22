@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '../siteConfig';
+import CaseFlowDiagram from './CaseFlowDiagram.astro';
 ---
 
 <section id="he-thong" class="bg-canvas py-14 sm:py-16 lg:py-28">
@@ -79,33 +80,7 @@ import { siteConfig } from '../siteConfig';
             </div>
 
             <div class:list={['lg:col-span-5', isReversed && 'lg:order-1']}>
-              <div class="flex min-h-[240px] flex-col justify-between rounded-[4px] border border-dashed border-rule bg-surface/65 p-6 sm:p-7">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-wood">
-                    Sơ đồ luồng SVG · Vòng 2
-                  </span>
-                  <span class="font-mono text-[11px] text-muted">
-                    #{item.number}
-                  </span>
-                </div>
-
-                <ol class="my-6 space-y-2.5">
-                  {item.diagramSteps.map((step, stepIdx) => (
-                    <li class="flex items-center gap-3">
-                      <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-rule bg-canvas font-mono text-[11px] text-muted">
-                        {stepIdx + 1}
-                      </span>
-                      <span class="font-mono text-xs leading-snug text-ink sm:text-[0.8125rem]">
-                        {step}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-
-                <p class="font-mono text-[11px] text-muted">
-                  Khung nét đứt giữ chỗ — sẽ vẽ sơ đồ vector tối giản 2 màu (#2E5339 / #8C5A3C)
-                </p>
-              </div>
+              <CaseFlowDiagram caseNumber={item.number} />
             </div>
           </article>
         );

@@ -1,4 +1,5 @@
 ---
+import portraitHero from '../assets/portrait-hero.webp';
 import {
   siteConfig,
   getSafeHref,
@@ -51,30 +52,17 @@ const zaloTitle = getPlaceholderTitle(siteConfig.contact.zaloUrl);
 
       <div class="lg:col-span-5">
         <figure class="mx-auto w-full max-w-[380px] lg:max-w-none">
-          <div
-            class="flex aspect-[4/5] w-full flex-col justify-between rounded-[4px] border border-dashed border-rule bg-surface p-6 text-center"
-            role="img"
-            aria-label="Khung giữ chỗ ảnh chân dung tỷ lệ 4:5"
-          >
-            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>PORTRAIT</span>
-              <span>4 : 5</span>
-            </div>
-
-            <div class="my-auto px-2">
-              <div class="mx-auto mb-4 h-px w-10 bg-wood/60"></div>
-              <p class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-wood">
-                Ảnh chân dung · Tỷ lệ 4:5
-              </p>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                {siteConfig.hero.portraitNote}
-              </p>
-            </div>
-
-            <div class="flex items-center justify-between font-mono text-[11px] text-muted">
-              <span>object-cover</span>
-              <span>object-top</span>
-            </div>
+          <div class="overflow-hidden rounded-[4px] border border-rule bg-surface p-1.5 transition-colors duration-200 hover:border-wood/60">
+            <img
+              src={portraitHero.src}
+              width={portraitHero.width}
+              height={portraitHero.height}
+              alt="Trần Hữu Tường tại góc làm việc với máy tính và sổ tay"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              class="aspect-[4/5] w-full rounded-[2px] object-cover object-top"
+            />
           </div>
         </figure>
       </div>
