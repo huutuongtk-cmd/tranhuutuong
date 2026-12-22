@@ -1,4 +1,6 @@
 ---
+import aboutNielsenGarden from '../assets/about-nielsen-garden.webp';
+import gardenHomeschool from '../assets/garden-homeschool.webp';
 import aboutWoodworking from '../assets/about-woodworking.webp';
 import { siteConfig } from '../siteConfig';
 ---
@@ -27,17 +29,17 @@ import { siteConfig } from '../siteConfig';
         <figure class="w-full">
           <div class="overflow-hidden rounded-[4px] border border-rule bg-surface p-1.5 transition-colors duration-200 hover:border-wood/60">
             <img
-              src={aboutWoodworking.src}
-              width={aboutWoodworking.width}
-              height={aboutWoodworking.height}
-              alt="Trần Hữu Tường làm mộc thủ công giữa khu vườn sau nhà tại Cần Thơ"
+              src={aboutNielsenGarden.src}
+              width={aboutNielsenGarden.width}
+              height={aboutNielsenGarden.height}
+              alt="Trần Hữu Tường mặc áo Nielsen giữa khu vườn hoa vàng tại miền Tây"
               loading="lazy"
               decoding="async"
               class="aspect-[4/3] w-full rounded-[2px] object-cover object-top"
             />
           </div>
           <figcaption class="mt-2.5 font-mono text-[11px] text-muted">
-            Làm mộc & chăm vườn — Cần Thơ
+            Từ Nielsen về nhịp sống miền Tây — Cần Thơ
           </figcaption>
         </figure>
       </div>
@@ -67,7 +69,43 @@ import { siteConfig } from '../siteConfig';
         {siteConfig.about.gardenTitle}
       </h3>
 
-      <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <figure class="w-full">
+          <div class="overflow-hidden rounded-[4px] border border-rule bg-surface p-1.5 transition-colors duration-200 hover:border-wood/60">
+            <img
+              src={gardenHomeschool.src}
+              width={gardenHomeschool.width}
+              height={gardenHomeschool.height}
+              alt="Góc đọc sách và học tập tại nhà bên bảng đen"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full rounded-[2px] object-cover object-top"
+            />
+          </div>
+          <figcaption class="mt-2 font-mono text-[11px] text-muted">
+            Học tập tại nhà & Nhật ký thuyền trưởng nhí
+          </figcaption>
+        </figure>
+
+        <figure class="w-full">
+          <div class="overflow-hidden rounded-[4px] border border-rule bg-surface p-1.5 transition-colors duration-200 hover:border-wood/60">
+            <img
+              src={aboutWoodworking.src}
+              width={aboutWoodworking.width}
+              height={aboutWoodworking.height}
+              alt="Trần Hữu Tường làm mộc thủ công giữa khu vườn sau nhà tại Cần Thơ"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full rounded-[2px] object-cover object-top"
+            />
+          </div>
+          <figcaption class="mt-2 font-mono text-[11px] text-muted">
+            Làm mộc & chăm vườn — Cần Thơ
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
         {siteConfig.about.gardenSlices.map((slice) => (
           <article class="border-t border-rule pt-5 transition-colors duration-200 hover:border-accent/55">
             <h4 class="font-serif text-[1.1875rem] leading-[1.35] font-medium text-ink">
